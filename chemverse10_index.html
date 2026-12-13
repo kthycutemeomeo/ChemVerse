@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b16">
+  <title>ChemVerse 10 — Khám phá thế giới nguyên tử</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; font-family: "DM Sans", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #edf4ff;
+      background: radial-gradient(ellipse at 18% 0%, #10243b 0, transparent 38%),
+                  radial-gradient(ellipse at 90% 25%, #24133d 0, transparent 32%), #070b16;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: "Space Mono", monospace; }
+    .glass { background: rgba(15, 23, 42, .78); border: 1px solid rgba(125, 211, 252, .16); box-shadow: 0 18px 50px #0005; backdrop-filter: blur(14px); }
+    .tab { display: none; animation: appear .24s ease-out; }
+    .tab.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+    .nav.active { color: #06121e; background: linear-gradient(110deg, #67e8f9, #60a5fa); }
+    .nav { color: #cbd5e1; }
+    .lesson { scroll-margin-top: 110px; }
+    .lesson[hidden] { display: none; }
+    .orbital { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #38bdf8; background: #0e2237; border-radius: 6px; font-family: "Space Mono", monospace; }
+    input[type=range] { accent-color: #22d3ee; }
+    :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-20 border-b border-cyan-900/60 bg-slate-950/90 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
+      <a href="#" class="flex items-center gap-3 no-underline" aria-label="ChemVerse 10, trang chủ">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-600 text-2xl">⚛</span>
+        <span><strong class="block text-xl font-extrabold tracking-tight text-cyan-200">ChemVerse 10</strong><small class="text-slate-400">Chương 1 · Cấu tạo nguyên tử · KNTT</small></span>
+      </a>
+      <nav class="grid grid-cols-2 gap-1 rounded-2xl border border-slate-800 bg-slate-900 p-1 sm:grid-cols-4" aria-label="Điều hướng chính">
+        <button class="nav active rounded-xl px-3 py-2 text-sm font-bold" data-tab="theory">📘 Sổ tay</button>
+        <button class="nav rounded-xl px-3 py-2 text-sm font-bold" data-tab="lab">🧪 Phòng thí nghiệm</button>
+        <button class="nav rounded-xl px-3 py-2 text-sm font-bold" data-tab="quiz">🏆 Đấu trường</button>
+        <button class="nav rounded-xl px-3 py-2 text-sm font-bold" data-tab="qr">▦ Mã QR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 px-4 py-7">
+    <section id="theory" class="tab active space-y-5">
+      <div class="glass relative overflow-hidden rounded-3xl p-6 sm:p-8">
+        <p class="mb-2 text-xs font-bold uppercase tracking-[.18em] text-emerald-300">Hóa học 10 · Kết nối tri thức với cuộc sống</p>
+        <h1 class="text-2xl font-extrabold sm:text-4xl">Khám phá thế giới nguyên tử</h1>
+        <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-300">Hệ thống kiến thức cốt lõi của Chương 1 cùng mô phỏng tương tác, bài kiểm tra và công cụ học tập.</p>
+        <div class="mt-5 flex flex-wrap gap-2" id="lesson-filters">
+          <button class="filter rounded-xl bg-cyan-300 px-4 py-2 text-sm font-bold text-slate-950" data-filter="all">Tất cả bài</button>
+          <button class="filter rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm" data-filter="1">Bài 1</button>
+          <button class="filter rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm" data-filter="2">Bài 2</button>
+          <button class="filter rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm" data-filter="3">Bài 3</button>
+          <button class="filter rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm" data-filter="4">Bài 4</button>
+        </div>
+      </div>
+
+      <article class="lesson glass space-y-4 rounded-3xl p-6" data-lesson="1">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Bài 1</p><h2 class="text-2xl font-extrabold">Thành phần của nguyên tử</h2></div>
+        <div class="overflow-x-auto rounded-xl border border-slate-700">
+          <table class="w-full min-w-[620px] text-left text-sm">
+            <thead class="bg-slate-950 text-cyan-200"><tr><th class="p-3">Hạt</th><th class="p-3">Vị trí</th><th class="p-3">Điện tích</th><th class="p-3">Khối lượng (amu)</th></tr></thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr><td class="p-3 font-bold text-rose-300">Proton (p)</td><td class="p-3">Hạt nhân</td><td class="p-3">+1</td><td class="p-3">≈ 1</td></tr>
+              <tr><td class="p-3 font-bold">Neutron (n)</td><td class="p-3">Hạt nhân</td><td class="p-3">0</td><td class="p-3">≈ 1</td></tr>
+              <tr><td class="p-3 font-bold text-cyan-300">Electron (e)</td><td class="p-3">Vỏ nguyên tử</td><td class="p-3">−1</td><td class="p-3">≈ 0,00055</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-cyan-200">Nguyên tử trung hòa</b><p class="mt-1 text-sm text-slate-300">Số proton bằng số electron: <span class="mono text-amber-200">p = e</span>.</p></div>
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-violet-200">Kích thước</b><p class="mt-1 text-sm text-slate-300">Đường kính nguyên tử ≈ 10⁻¹⁰ m; hạt nhân ≈ 10⁻¹⁴ m.</p></div>
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-emerald-200">Khối lượng</b><p class="mt-1 text-sm text-slate-300">Hầu hết khối lượng nguyên tử tập trung ở hạt nhân. 1 amu ≈ 1,661 × 10⁻²⁷ kg.</p></div>
+        </div>
+      </article>
+
+      <article class="lesson glass space-y-4 rounded-3xl p-6" data-lesson="2">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-violet-300">Bài 2</p><h2 class="text-2xl font-extrabold">Nguyên tố hóa học</h2></div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl bg-slate-950/70 p-4"><h3 class="font-bold text-violet-200">Số hiệu nguyên tử (Z)</h3><p class="mt-2 text-sm leading-6 text-slate-300">Nguyên tố hóa học gồm các nguyên tử có cùng số proton. Với nguyên tử trung hòa: <span class="mono text-cyan-200">Z = p = e</span>.</p><p class="mt-2 text-sm text-slate-300">Số khối: <span class="mono text-amber-200">A = Z + N</span>.</p></div>
+          <div class="rounded-2xl bg-slate-950/70 p-4"><h3 class="font-bold text-emerald-200">Đồng vị</h3><p class="mt-2 text-sm leading-6 text-slate-300">Các nguyên tử cùng số proton nhưng khác số neutron, nên số khối khác nhau. Ví dụ: ¹H, ²H và ³H.</p></div>
+        </div>
+        <div class="rounded-2xl border border-amber-400/20 bg-amber-950/20 p-4"><b class="text-amber-200">Nguyên tử khối trung bình</b><p class="mono mt-2 text-lg text-cyan-200">Ā = (a₁A₁ + a₂A₂ + …) / 100</p><p class="mt-1 text-xs text-slate-400">Aᵢ là số khối đồng vị; aᵢ là phần trăm số nguyên tử của đồng vị đó.</p></div>
+      </article>
+
+      <article class="lesson glass space-y-4 rounded-3xl p-6" data-lesson="3">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Bài 3</p><h2 class="text-2xl font-extrabold">Cấu trúc lớp vỏ electron</h2></div>
+        <p class="text-sm leading-6 text-slate-300">Electron chuyển động tạo thành đám mây electron. Orbital nguyên tử (AO) là vùng không gian có xác suất tìm thấy electron lớn, khoảng 90%. AO s có dạng hình cầu; AO p có dạng hình số 8 nổi.</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-700"><table class="w-full min-w-[560px] text-center text-sm">
+          <thead class="bg-slate-950 text-emerald-200"><tr><th class="p-3">Lớp</th><th class="p-3">Phân lớp</th><th class="p-3">Số AO</th><th class="p-3">Số e tối đa</th></tr></thead>
+          <tbody class="divide-y divide-slate-800"><tr><td class="p-3">K (n=1)</td><td>1s</td><td>1</td><td>2</td></tr><tr><td class="p-3">L (n=2)</td><td>2s, 2p</td><td>4</td><td>8</td></tr><tr><td class="p-3">M (n=3)</td><td>3s, 3p, 3d</td><td>9</td><td>18</td></tr><tr><td class="p-3">N (n=4)</td><td>4s, 4p, 4d, 4f</td><td>16</td><td>32</td></tr></tbody>
+        </table></div>
+        <p class="text-sm text-slate-400">Sức chứa phân lớp: s (2e), p (6e), d (10e), f (14e).</p>
+      </article>
+
+      <article class="lesson glass space-y-4 rounded-3xl p-6" data-lesson="4">
+        <div><p class="text-xs font-bold uppercase tracking-widest text-amber-300">Bài 4</p><h2 class="text-2xl font-extrabold">Cấu hình electron nguyên tử</h2></div>
+        <div class="grid gap-3 md:grid-cols-3">
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-cyan-200">Nguyên lí vững bền</b><p class="mt-2 text-sm text-slate-300">Electron điền vào orbital có năng lượng từ thấp đến cao: 1s, 2s, 2p, 3s, 3p, 4s, 3d…</p></div>
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-violet-200">Nguyên lí Pauli</b><p class="mt-2 text-sm text-slate-300">Mỗi AO chứa tối đa 2 electron có chiều tự quay ngược nhau (↑↓).</p></div>
+          <div class="rounded-2xl bg-slate-950/70 p-4"><b class="text-emerald-200">Quy tắc Hund</b><p class="mt-2 text-sm text-slate-300">Các AO cùng phân lớp được điền electron độc thân tối đa trước khi ghép đôi.</p></div>
+        </div>
+        <div class="rounded-2xl border border-rose-400/20 bg-rose-950/20 p-4 text-sm text-slate-300"><b class="text-rose-200">Hai ngoại lệ thường gặp:</b> Cr: [Ar] 3d⁵ 4s¹; Cu: [Ar] 3d¹⁰ 4s¹.</div>
+      </article>
+    </section>
+
+    <section id="lab" class="tab space-y-5">
+      <div class="glass rounded-3xl p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">Phòng thí nghiệm ảo</p>
+        <h2 class="mt-1 text-2xl font-extrabold">Mô phỏng nguyên tử & ô lượng tử</h2>
+        <p class="mt-2 text-sm text-slate-400">Chọn nguyên tố từ H đến Zn. Mô hình lớp vỏ minh họa phân bố electron theo lớp.</p>
+        <div class="my-5 flex flex-wrap items-center gap-4 rounded-2xl bg-slate-950/70 p-4">
+          <button id="z-minus" class="h-10 w-10 rounded-xl border border-slate-700 text-xl" aria-label="Giảm số hiệu nguyên tử">−</button>
+          <div class="min-w-16 text-center"><small class="block text-slate-400">Số hiệu Z</small><strong id="z-value" class="mono text-2xl text-cyan-300">26</strong></div>
+          <button id="z-plus" class="h-10 w-10 rounded-xl border border-slate-700 text-xl" aria-label="Tăng số hiệu nguyên tử">+</button>
+          <input id="z-slider" class="min-w-40 flex-1" type="range" min="1" max="30" value="26" aria-label="Chọn số hiệu nguyên tử">
+          <select id="element-select" class="rounded-xl border border-slate-700 bg-slate-900 px-3 py-2" aria-label="Chọn nguyên tố"></select>
+        </div>
+        <div class="grid items-center gap-5 lg:grid-cols-2">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950 p-4 text-center">
+            <div class="flex justify-between text-xs text-slate-400"><span>Mô hình lớp vỏ</span><strong id="shell-text" class="mono text-cyan-200"></strong></div>
+            <canvas id="atom" class="mx-auto mt-2 block w-full max-w-[330px]" width="330" height="330" aria-label="Mô phỏng nguyên tử"></canvas>
+            <p class="text-xs text-slate-500">Mô phỏng trực quan, không theo tỉ lệ thực.</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 rounded-2xl border border-slate-700 bg-slate-900 p-4">
+              <div class="grid h-16 w-16 place-items-center rounded-2xl border border-cyan-400 text-2xl font-extrabold text-white"><span><small id="atomic-number" class="block text-xs text-cyan-300"></small><span id="symbol"></span></span></div>
+              <div><h3 id="name" class="text-xl font-bold"></h3><p id="mass" class="text-sm text-slate-400"></p></div>
+            </div>
+            <div id="exception" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/30 p-3 text-sm text-rose-200"></div>
+            <div class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl bg-slate-950 p-3"><small class="text-slate-400">Cấu hình đầy đủ</small><p id="config" class="mono mt-1 break-words text-sm text-cyan-200"></p></div><div class="rounded-xl bg-slate-950 p-3"><small class="text-slate-400">Cấu hình thu gọn</small><p id="short-config" class="mono mt-1 break-words text-sm text-violet-200"></p></div></div>
+            <div class="rounded-xl bg-slate-950 p-4"><div class="flex flex-wrap justify-between gap-2"><b class="text-sm text-emerald-200">Sơ đồ ô lượng tử</b><span id="unpaired" class="text-xs text-emerald-300"></span></div><div id="orbitals" class="mt-3 flex flex-wrap gap-3"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="glass rounded-3xl p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-violet-300">Công cụ đồng vị</p><h2 class="mt-1 text-2xl font-extrabold">Tính nguyên tử khối trung bình</h2>
+        <div class="mt-4 grid gap-5 lg:grid-cols-2">
+          <div><div id="isotope-rows" class="space-y-2"></div><div class="mt-3 flex flex-wrap items-center justify-between gap-3"><button id="add-isotope" class="rounded-xl border border-cyan-700 px-3 py-2 text-sm text-cyan-200">＋ Thêm đồng vị</button><span id="percent-total" class="mono text-sm"></span></div><div class="mt-3 flex flex-wrap gap-2"><button class="preset rounded-lg bg-slate-800 px-3 py-2 text-xs" data-preset="Cl">Mẫu Cl</button><button class="preset rounded-lg bg-slate-800 px-3 py-2 text-xs" data-preset="Cu">Mẫu Cu</button><button class="preset rounded-lg bg-slate-800 px-3 py-2 text-xs" data-preset="Mg">Mẫu Mg</button></div></div>
+          <div class="flex flex-col justify-center rounded-2xl border border-violet-500/30 bg-slate-950 p-5"><small class="font-bold uppercase tracking-widest text-violet-300">Kết quả</small><p class="mono mt-2 text-3xl font-bold">Ā = <span id="average" class="text-cyan-300">35.48</span></p><p id="formula" class="mono mt-3 break-words rounded-xl bg-slate-900 p-3 text-xs leading-6 text-slate-300"></p><p id="isotope-warning" class="mt-2 hidden text-sm text-amber-300"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="tab">
+      <div class="glass mx-auto max-w-3xl rounded-3xl p-6 sm:p-8">
+        <div id="quiz-start" class="space-y-5 py-5 text-center"><div class="text-5xl">🏆</div><h2 class="text-3xl font-extrabold">Đấu trường lượng tử</h2><p class="text-slate-300">Kiểm tra kiến thức Chương 1 qua 10 câu hỏi có giải thích.</p><button id="start-quiz" class="rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 px-7 py-3 font-extrabold text-slate-950">Bắt đầu thử thách</button></div>
+        <div id="quiz-play" class="hidden space-y-5"><div class="flex justify-between border-b border-slate-700 pb-3 text-sm"><span id="q-count" class="font-bold text-cyan-200"></span><span>Điểm: <b id="score" class="text-amber-300">0</b></span></div><div class="h-2 overflow-hidden rounded-full bg-slate-950"><div id="progress" class="h-full bg-cyan-400 transition-all"></div></div><h3 id="question" class="text-lg font-bold leading-7"></h3><div id="options" class="space-y-2"></div><div id="explanation" class="hidden rounded-xl border border-cyan-600/40 bg-cyan-950/30 p-4 text-sm leading-6"></div><button id="next-question" class="hidden rounded-xl bg-cyan-300 px-5 py-2 font-bold text-slate-950">Câu tiếp theo →</button></div>
+        <div id="quiz-result" class="hidden space-y-4 py-8 text-center"><div class="text-5xl">✨</div><h2 class="text-3xl font-extrabold">Hoàn thành!</h2><p id="result-score" class="mono text-2xl text-emerald-300"></p><p id="result-message" class="text-slate-300"></p><button id="retry-quiz" class="rounded-xl bg-cyan-300 px-5 py-2 font-bold text-slate-950">Làm lại</button></div>
+      </div>
+    </section>
+
+    <section id="qr" class="tab">
+      <div class="glass mx-auto max-w-4xl rounded-3xl p-6 sm:p-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-violet-300">Chia sẻ & thuyết trình</p><h2 class="mt-1 text-2xl font-extrabold">Tạo mã QR cho ứng dụng</h2>
+        <p class="mt-2 text-sm text-slate-400">Xuất bản ứng dụng lên web trước để người khác có thể truy cập qua mã QR.</p>
+        <div class="mt-6 grid items-center gap-6 md:grid-cols-2">
+          <div class="mx-auto rounded-3xl bg-white p-5 text-center text-slate-900"><strong class="text-sm uppercase text-blue-700">Hóa học 10 · KNTT</strong><h3 class="mb-3 text-xl font-extrabold">ChemVerse 10</h3><div id="qrcode" class="flex min-h-[200px] min-w-[200px] items-center justify-center"></div><p class="mt-3 text-xs">Quét mã để mở ứng dụng</p></div>
+          <div><label for="qr-url" class="mb-2 block text-sm font-bold text-cyan-200">Đường dẫn ứng dụng</label><input id="qr-url" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm" type="url" placeholder="https://example.com/chemverse"><div class="mt-3 flex flex-wrap gap-2"><button id="update-qr" class="rounded-xl bg-cyan-300 px-4 py-2 font-bold text-slate-950">Cập nhật QR</button><button id="download-qr" class="rounded-xl border border-slate-700 px-4 py-2">Tải PNG</button></div><p id="qr-status" class="mt-3 text-xs text-slate-400" role="status"></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">ChemVerse 10 · Ứng dụng học tập Hóa học 10 · Chương 1</footer>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+    $$(".nav").forEach(button => button.addEventListener("click", () => {
+      $$(".nav").forEach(item => item.classList.toggle("active", item === button));
+      $$(".tab").forEach(panel => panel.classList.toggle("active", panel.id === button.dataset.tab));
+      if (button.dataset.tab === "lab") drawAtom();
+    }));
+    $$(".filter").forEach(button => button.addEventListener("click", () => {
+      $$(".filter").forEach(item => item.className = "filter rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm");
+      button.className = "filter rounded-xl bg-cyan-300 px-4 py-2 text-sm font-bold text-slate-950";
+      $$(".lesson").forEach(card => card.hidden = button.dataset.filter !== "all" && card.dataset.lesson !== button.dataset.filter);
+    }));
+
+    const elements = [
+      ["H","Hydrogen","1.008"],["He","Helium","4.003"],["Li","Lithium","6.94"],["Be","Beryllium","9.012"],["B","Boron","10.81"],["C","Carbon","12.01"],["N","Nitrogen","14.01"],["O","Oxygen","16.00"],["F","Fluorine","19.00"],["Ne","Neon","20.18"],
+      ["Na","Sodium","22.99"],["Mg","Magnesium","24.31"],["Al","Aluminium","26.98"],["Si","Silicon","28.09"],["P","Phosphorus","30.97"],["S","Sulfur","32.06"],["Cl","Chlorine","35.45"],["Ar","Argon","39.95"],["K","Potassium","39.10"],["Ca","Calcium","40.08"],
+      ["Sc","Scandium","44.96"],["Ti","Titanium","47.87"],["V","Vanadium","50.94"],["Cr","Chromium","52.00"],["Mn","Manganese","54.94"],["Fe","Iron (Sắt)","55.85"],["Co","Cobalt","58.93"],["Ni","Nickel","58.69"],["Cu","Copper (Đồng)","63.55"],["Zn","Zinc (Kẽm)","65.38"]
+    ];
+    const fillOrder = [["1s",2,1],["2s",2,1],["2p",6,3],["3s",2,1],["3p",6,3],["4s",2,1],["3d",10,5]];
+    const orderForDisplay = ["1s","2s","2p","3s","3p","3d","4s"];
+    let atomZ = 26, shells = [2,8,14,2], angle = 0;
+    const canvas = $("#atom"), ctx = canvas.getContext("2d");
+    elements.forEach((element,index) => { const option = document.createElement("option"); option.value=index+1; option.textContent=`${element[0]} — ${element[1]}`; $("#element-select").append(option); });
+
+    function getCounts(z) {
+      const counts = Object.fromEntries(fillOrder.map(([name]) => [name,0]));
+      let left = z;
+      fillOrder.forEach(([name,max]) => { const amount = Math.min(max,left); counts[name]=amount; left-=amount; });
+      if (z===24) { counts["3d"]=5; counts["4s"]=1; }
+      if (z===29) { counts["3d"]=10; counts["4s"]=1; }
+      return counts;
+    }
+    function superscript(value) { return String(value).replace(/[0-9]/g, digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(digit)]); }
+    function setAtom(value) {
+      atomZ = Math.max(1,Math.min(30,Number(value)||1));
+      const [symbol,name,mass] = elements[atomZ-1], counts=getCounts(atomZ);
+      $("#z-slider").value=atomZ; $("#element-select").value=atomZ; $("#z-value").textContent=atomZ;
+      $("#atomic-number").textContent=atomZ; $("#symbol").textContent=symbol; $("#name").textContent=name; $("#mass").textContent=`Nguyên tử khối trung bình ≈ ${mass} amu`;
+      const config=orderForDisplay.filter(sub=>counts[sub]>0).map(sub=>sub+superscript(counts[sub])).join(" ");
+      $("#config").textContent=config;
+      const core=atomZ>18?"[Ar]":atomZ>10?"[Ne]":atomZ>2?"[He]":"";
+      $("#short-config").textContent=core ? `${core} ${orderForDisplay.filter(sub=>counts[sub]>0 && !(core==="[Ar]"?["1s","2s","2p","3s","3p"]:core==="[Ne]"?["1s","2s","2p"]:["1s"]).includes(sub)).map(sub=>sub+superscript(counts[sub])).join(" ")}` : config;
+      const shellCounts=[0,0,0,0];
+      fillOrder.forEach(([sub,,], index)=>{ const shell=Number(sub[0])-1; shellCounts[shell]+=counts[sub]; });
+      shells=shellCounts.filter(value=>value>0); $("#shell-text").textContent=shells.join(" / ");
+      const exception=$("#exception");
+      if(atomZ===24) { exception.textContent="Cr là ngoại lệ: [Ar] 3d⁵ 4s¹ (phân lớp d bán bão hòa)."; exception.classList.remove("hidden"); }
+      else if(atomZ===29) { exception.textContent="Cu là ngoại lệ: [Ar] 3d¹⁰ 4s¹ (phân lớp d bão hòa)."; exception.classList.remove("hidden"); }
+      else exception.classList.add("hidden");
+      renderOrbitals(counts); drawAtom();
+    }
+    function renderOrbitals(counts) {
+      const container=$("#orbitals"); container.replaceChildren(); let singles=0;
+      orderForDisplay.forEach(sub=>{
+        const entry=fillOrder.find(item=>item[0]===sub), count=counts[sub]; if(!count) return;
+        const capacity=entry[2], boxes=Array(capacity).fill(0); let remaining=count;
+        for(let i=0;i<capacity&&remaining;i++,remaining--) boxes[i]=1;
+        for(let i=0;i<capacity&&remaining;i++,remaining--) boxes[i]=2;
+        singles+=boxes.filter(value=>value===1).length;
+        const group=document.createElement("div"), row=document.createElement("div"), label=document.createElement("small");
+        group.className="text-center"; row.className="flex";
+        boxes.forEach(value=>{ const box=document.createElement("span"); box.className="orbital"; box.textContent=value===2?"↑↓":value===1?"↑":""; row.append(box); });
+        label.className="mt-1 block text-xs text-slate-400"; label.textContent=sub+superscript(count); group.append(row,label); container.append(group);
+      });
+      $("#unpaired").textContent=`Electron độc thân: ${singles}`;
+    }
+    function drawAtom() {
+      const dpr=window.devicePixelRatio||1, size=Math.min(canvas.clientWidth||330,330);
+      canvas.width=size*dpr; canvas.height=size*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const center=size/2, step=(size/2-34)/Math.max(shells.length,1);
+      shells.forEach((count,index)=>{
+        const radius=24+(index+1)*step; ctx.beginPath(); ctx.arc(center,center,radius,0,Math.PI*2); ctx.strokeStyle=index===shells.length-1?"#fbbf2466":"#38bdf844"; ctx.stroke();
+        for(let e=0;e<count;e++){ const theta=e*2*Math.PI/count+angle*(shells.length-index)*.35, x=center+radius*Math.cos(theta), y=center+radius*Math.sin(theta); ctx.beginPath(); ctx.arc(x,y,3.2,0,Math.PI*2); ctx.fillStyle=index===shells.length-1?"#fbbf24":"#22d3ee"; ctx.fill(); }
+      });
+      ctx.beginPath(); ctx.arc(center,center,17,0,Math.PI*2); ctx.fillStyle="#e11d48"; ctx.fill(); ctx.fillStyle="white"; ctx.font="bold 10px monospace"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("+"+atomZ,center,center);
+      angle+=.012;
+    }
+    $("#z-slider").addEventListener("input",event=>setAtom(event.target.value));
+    $("#element-select").addEventListener("change",event=>setAtom(event.target.value));
+    $("#z-minus").addEventListener("click",()=>setAtom(atomZ-1)); $("#z-plus").addEventListener("click",()=>setAtom(atomZ+1));
+    window.addEventListener("resize",drawAtom);
+    function animate() { if($("#lab").classList.contains("active")) drawAtom(); requestAnimationFrame(animate); }
+
+    let isotopes=[{mass:35,percent:75.77},{mass:37,percent:24.23}];
+    function renderIsotopes() {
+      const rows=$("#isotope-rows"); rows.replaceChildren();
+      isotopes.forEach((item,index)=>{
+        const row=document.createElement("div"); row.className="grid grid-cols-12 items-center gap-2 rounded-xl bg-slate-950/70 p-3";
+        row.innerHTML=`<label class="col-span-3 text-xs text-violet-200" for="mass-${index}">Đồng vị ${index+1}</label><input id="mass-${index}" aria-label="Số khối đồng vị ${index+1}" class="col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm" type="number" min="0" step="any" value="${item.mass}"><input aria-label="Tỉ lệ phần trăm đồng vị ${index+1}" class="col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-2 py-2 text-sm" type="number" min="0" max="100" step="any" value="${item.percent}"><button class="remove-isotope col-span-1 text-slate-400" aria-label="Xóa đồng vị ${index+1}">×</button>`;
+        row.querySelectorAll("input").forEach((input,inputIndex)=>input.addEventListener("input",()=>{ isotopes[index][inputIndex===0?"mass":"percent"]=input.value===""?NaN:Number(input.value); calculateAverage(); }));
+        row.querySelector("button").addEventListener("click",()=>{ if(isotopes.length>2){isotopes.splice(index,1);renderIsotopes();} });
+        rows.append(row);
+      });
+      calculateAverage();
+    }
+    function calculateAverage() {
+      const total=isotopes.reduce((sum,item)=>sum+(Number.isFinite(item.percent)?item.percent:0),0);
+      const valid=isotopes.every(item=>Number.isFinite(item.mass)&&item.mass>=0&&Number.isFinite(item.percent)&&item.percent>=0)&&total>0;
+      $("#percent-total").textContent=`Tổng tỉ lệ: ${total.toFixed(2)}%`;
+      $("#percent-total").className=`mono text-sm ${Math.abs(total-100)<.05?"text-emerald-300":"text-amber-300"}`;
+      $("#isotope-warning").textContent=valid?(Math.abs(total-100)<.05?"":"Tổng tỉ lệ phần trăm cần bằng 100%."):"Vui lòng nhập số khối và tỉ lệ hợp lệ.";
+      $("#isotope-warning").classList.toggle("hidden",valid&&Math.abs(total-100)<.05);
+      if(!valid){$("#average").textContent="—";$("#formula").textContent="";return;}
+      const average=isotopes.reduce((sum,item)=>sum+item.mass*item.percent,0)/100;
+      $("#average").textContent=average.toFixed(2);
+      $("#formula").textContent=`Ā = (${isotopes.map(item=>`${item.mass} × ${item.percent}`).join(" + ")}) / 100 = ${average.toFixed(4)}`;
+    }
+    $("#add-isotope").addEventListener("click",()=>{if(isotopes.length<6){isotopes.push({mass:0,percent:0});renderIsotopes();}});
+    const presets={Cl:[{mass:35,percent:75.77},{mass:37,percent:24.23}],Cu:[{mass:63,percent:69.15},{mass:65,percent:30.85}],Mg:[{mass:24,percent:78.99},{mass:25,percent:10},{mass:26,percent:11.01}]};
+    $$(".preset").forEach(button=>button.addEventListener("click",()=>{isotopes=presets[button.dataset.preset].map(item=>({...item}));renderIsotopes();}));
+
+    const questions=[
+      ["Hạt nào đóng góp không đáng kể vào khối lượng nguyên tử?",["Electron","Proton","Neutron","Proton và neutron"],0,"Khối lượng electron chỉ khoảng 0,00055 amu, nhỏ hơn nhiều so với proton và neutron."],
+      ["Nguyên tố hóa học gồm các nguyên tử có cùng:",["Số proton","Số neutron","Số khối","Số orbital"],0,"Các nguyên tử cùng nguyên tố có cùng số đơn vị điện tích hạt nhân, tức cùng số proton."],
+      ["Đồng vị khác nhau về số:",["Neutron","Proton","Electron trong nguyên tử trung hòa","AO"],0,"Đồng vị cùng số proton nhưng khác số neutron, nên số khối khác nhau."],
+      ["Nguyên tử ³⁹₁₉K có bao nhiêu neutron?",["20","19","39","58"],0,"N = A − Z = 39 − 19 = 20."],
+      ["AO s có hình dạng nào?",["Hình cầu","Hình số 8 nổi","Hình lập phương","Hình trụ"],0,"Orbital s có dạng hình cầu."],
+      ["Phân lớp d chứa tối đa bao nhiêu electron?",["10","6","14","2"],0,"Phân lớp d gồm 5 AO, mỗi AO chứa tối đa 2 electron."],
+      ["Theo nguyên lí Pauli, một AO chứa tối đa:",["2 electron ngược chiều spin","2 electron cùng chiều spin","3 electron","1 electron"],0,"Hai electron trong một AO có chiều tự quay ngược nhau."],
+      ["Nguyên tử N (Z=7) có bao nhiêu electron độc thân?",["3","1","2","5"],0,"Cấu hình 1s² 2s² 2p³; theo Hund, 3 electron 2p điền riêng vào 3 AO."],
+      ["Cấu hình electron cơ bản của Cr là:",["[Ar] 3d⁵ 4s¹","[Ar] 3d⁴ 4s²","[Ar] 3d⁶","[Ar] 4s² 3d⁴"],0,"Cr là ngoại lệ có cấu hình 3d⁵ 4s¹ bền hơn."],
+      ["Lớp M (n=3) chứa tối đa bao nhiêu electron?",["18","8","32","9"],0,"Sức chứa tối đa của lớp n là 2n²; với n=3 là 18 electron."]
+    ];
+    let qIndex=0,score=0,answered=false;
+    function startQuiz(){qIndex=0;score=0;$("#quiz-start").classList.add("hidden");$("#quiz-result").classList.add("hidden");$("#quiz-play").classList.remove("hidden");renderQuestion();}
+    function renderQuestion(){
+      answered=false;const [question,options]=questions[qIndex];$("#q-count").textContent=`Câu ${qIndex+1} / ${questions.length}`;$("#score").textContent=score;$("#progress").style.width=`${(qIndex+1)/questions.length*100}%`;$("#question").textContent=question;$("#explanation").classList.add("hidden");$("#next-question").classList.add("hidden");
+      const holder=$("#options");holder.replaceChildren();options.forEach((option,index)=>{const button=document.createElement("button");button.className="block w-full rounded-xl border border-slate-700 bg-slate-950/70 p-4 text-left text-sm hover:border-cyan-400";button.textContent=`${"ABCD"[index]}. ${option}`;button.addEventListener("click",()=>selectAnswer(index));holder.append(button);});
+    }
+    function selectAnswer(selected){
+      if(answered)return;answered=true;const [,,correct,explanation]=questions[qIndex];const buttons=$$("#options button");
+      buttons.forEach((button,index)=>{button.disabled=true;if(index===correct)button.classList.add("border-emerald-400","bg-emerald-950/60");else if(index===selected)button.classList.add("border-rose-400","bg-rose-950/60");});
+      if(selected===correct)score++;$("#score").textContent=score;$("#explanation").textContent=`${selected===correct?"Chính xác! ":"Chưa chính xác. "}${explanation}`;$("#explanation").classList.remove("hidden");$("#next-question").textContent=qIndex===questions.length-1?"Xem kết quả":"Câu tiếp theo →";$("#next-question").classList.remove("hidden");
+    }
+    $("#start-quiz").addEventListener("click",startQuiz);$("#retry-quiz").addEventListener("click",startQuiz);
+    $("#next-question").addEventListener("click",()=>{if(++qIndex<questions.length)renderQuestion();else{$("#quiz-play").classList.add("hidden");$("#quiz-result").classList.remove("hidden");$("#result-score").textContent=`${score} / ${questions.length}`;$("#result-message").textContent=score>=8?"Tuyệt vời! Bạn đã nắm vững phần lớn kiến thức.":"Hãy ôn lại sổ tay rồi thử sức lần nữa nhé."; }});
+
+    let qrCode;
+    function updateQR(){
+      const value=$("#qr-url").value.trim(),status=$("#qr-status"),box=$("#qrcode");box.replaceChildren();
+      if(!value){status.textContent="Hãy nhập đường dẫn website đã được xuất bản.";return;}
+      try {const url=new URL(value);if(!["http:","https:"].includes(url.protocol))throw new Error("protocol");if(typeof QRCode==="undefined")throw new Error("library");qrCode=new QRCode(box,{text:url.href,width:200,height:200,colorDark:"#070b16",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H});status.textContent="Mã QR đã được cập nhật."; }
+      catch {status.textContent=typeof QRCode==="undefined"?"Không tải được thư viện QR. Hãy kiểm tra kết nối mạng.":"Vui lòng nhập một URL hợp lệ bắt đầu bằng https:// hoặc http://.";}
+    }
+    $("#update-qr").addEventListener("click",updateQR);
+    $("#download-qr").addEventListener("click",()=>{
+      const image=$("#qrcode canvas")||$("#qrcode img");
+      if(!image){$("#qr-status").textContent="Hãy cập nhật mã QR trước khi tải.";return;}
+      const canvas=document.createElement("canvas");canvas.width=600;canvas.height=700;const context=canvas.getContext("2d");
+      context.fillStyle="#fff";context.fillRect(0,0,600,700);context.strokeStyle="#06b6d4";context.lineWidth=12;context.strokeRect(12,12,576,676);context.textAlign="center";context.fillStyle="#0369a1";context.font="bold 24px sans-serif";context.fillText("HÓA HỌC 10 · KẾT NỐI TRI THỨC",300,75);context.fillStyle="#0f172a";context.font="bold 44px sans-serif";context.fillText("ChemVerse 10",300,130);
+      const save=()=>{context.drawImage(image,120,180,360,360);context.fillStyle="#0f172a";context.font="bold 20px sans-serif";context.fillText("QUÉT MÃ ĐỂ TRẢI NGHIỆM ỨNG DỤNG",300,600);const link=document.createElement("a");link.download="chemverse-10-qr.png";link.href=canvas.toDataURL("image/png");link.click();};
+      if(image.tagName==="CANVAS")save();else{const loaded=new Image();loaded.onload=save;loaded.onerror=()=>{$("#qr-status").textContent="Không thể tải ảnh mã QR để xuất.";};loaded.src=image.src;}
+    });
+    $("#qr-url").value=location.protocol.startsWith("http")?location.href:"";
+    setAtom(26);renderIsotopes();requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
